@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أستاذك — منصة الدروس الخصوصية أونلاين</title>
+  <meta name="description" content="احجز درسك الخصوصي أونلاين مع أفضل المعلمين لجميع المراحل الدراسية مع سبورة تفاعلية وحجز مرن." />
+  <meta property="og:title" content="أستاذك — منصة الدروس الخصوصية أونلاين" />
+  <meta property="og:description" content="منصة تفاعلية للدروس الخصوصية أونلاين: بحث وحجز، غرفة درس بسبورة ذكية، لوحة معلم، ولوحة إدارة." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f6fa;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #4f46e5;
+      --chart-4: #d97706;
+      --chart-5: #0891b2;
+      --chart-6: #16a34a;
+    }
+
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #151f32;
+      --card-border: #25334a;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #14b8a6;
+      --chart-3: #6366f1;
+      --chart-4: #f59e0b;
+      --chart-5: #06b6d4;
+      --chart-6: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .soft-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .subtle-surface {
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: filter 120ms ease, transform 90ms ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.07);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--card-border);
+      transition: filter 120ms ease, transform 90ms ease;
+    }
+    .btn-secondary:hover {
+      filter: brightness(0.96);
+    }
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .badge-success {
+      background-color: color-mix(in srgb, var(--success) 15%, var(--card));
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+    }
+    .badge-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, var(--card));
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+    }
+    .badge-error {
+      background-color: color-mix(in srgb, var(--error) 14%, var(--card));
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 28%, transparent);
+    }
+    .badge-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, var(--card));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+
+    .hero-panel {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary) 11%, var(--card)) 0%,
+        var(--card) 58%,
+        color-mix(in srgb, var(--accent) 8%, var(--card)) 100%
+      );
+      border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.is-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Whiteboard */
+    #whiteboardCanvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+    }
+    #whiteboardCanvas.is-eraser {
+      cursor: cell;
+    }
+
+    .slot-btn.is-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Custom subtle scrollbar for chat/lists */
+    .slim-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    #bookingTypeGrid label:has(input:checked) {
+      border-color: var(--primary);
+      background-color: var(--card);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .slim-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-base font-bold leading-tight truncate">أستاذك</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">منصة الدروس الخصوصية أونلاين</div>
+        </div>
+      </div>
+
+      <!-- Role / View Switcher -->
+      <nav class="nav-scroll flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--card-border)] overflow-x-auto max-w-full order-3 md:order-2 w-full md:w-auto" aria-label="أقسام المنصة">
+        <button type="button" data-view="student" class="nav-tab focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] shadow-sm">
+          الطالب / ولي الأمر
+        </button>
+        <button type="button" data-view="classroom" class="nav-tab focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          غرفة الدرس المباشر
+        </button>
+        <button type="button" data-view="tutor" class="nav-tab focus-ring px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          لوحة المعلم
+        </button>
+        <button type="button" data-view="admin" class="nav-tab focus-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <span>لوحة الإدارة</span>
+          <span id="adminPendingBadge" class="px-1.5 py-0.5 rounded-full text-xs tabular badge-warning">0</span>
+        </button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" class="btn-secondary focus-ring w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل الوضع الفاتح أو الداكن">
+          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Currency Switcher -->
+        <div class="inline-flex p-0.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)]" role="group" aria-label="اختيار العملة">
+          <button type="button" data-currency="EGP" class="currency-btn px-2 py-1 rounded-md text-xs font-semibold cursor-pointer transition bg-[var(--card)] text-[var(--foreground)] shadow-sm">ج.م</button>
+          <button type="button" data-currency="SAR" class="currency-btn px-2 py-1 rounded-md text-xs font-semibold cursor-pointer transition text-[var(--muted-foreground)]">ر.س</button>
+        </div>
+
+        <button id="openJoinTutorBtn" type="button" class="btn-secondary focus-ring px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer">
+          انضم كمعلم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6">
+    <!-- ==================== VIEW 1: STUDENT ==================== -->
+    <section id="view-student" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="hero-panel rounded-2xl p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <h1 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight">
+              احجز درسك الخصوصي أونلاين مع أفضل المعلمين في دقائق
+            </h1>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+              دروس فردية تفاعلية مباشرة بالصوت والفيديو والسبورة الذكية لجميع المراحل الدراسية (ابتدائي، إعدادي، ثانوي، جامعي) — مع باقات مرنة ومواعيد تناسب جدولك.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button id="heroBrowseBtn" type="button" class="btn-primary focus-ring px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+                تصفح المعلمين واحجز الآن
+              </button>
+              <button id="heroClassroomBtn" type="button" class="btn-secondary focus-ring px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+                جرّب غرفة الدرس المباشر
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div class="soft-card p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">معلم معتمد</div>
+              <div id="heroTutorCount" class="text-xl sm:text-2xl font-bold tabular mt-1">6</div>
+            </div>
+            <div class="soft-card p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">حصة محجوزة</div>
+              <div id="heroBookingCount" class="text-xl sm:text-2xl font-bold tabular mt-1">3</div>
+            </div>
+            <div class="soft-card p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">متوسط التقييم</div>
+              <div class="text-xl sm:text-2xl font-bold tabular mt-1">4.9 ★</div>
+            </div>
+            <div class="soft-card p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">حصة تجريبية</div>
+              <div class="text-xl sm:text-2xl font-bold mt-1 text-[var(--success)]">مجانية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works (compact 3-step bar) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="soft-card p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg badge-primary flex items-center justify-center font-bold text-sm tabular shrink-0">1</div>
+          <div>
+            <h2 class="text-sm font-bold">اختر المادة والمعلم</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">صفّي المعلمين حسب المرحلة والسعر والتقييم وقارن الخبرات.</p>
+          </div>
+        </div>
+        <div class="soft-card p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg badge-primary flex items-center justify-center font-bold text-sm tabular shrink-0">2</div>
+          <div>
+            <h2 class="text-sm font-bold">احجز الموعد والباقة</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">ابدأ بحصة تجريبية مجانية أو باقة شهرية بخصم يصل إلى 22%.</p>
+          </div>
+        </div>
+        <div class="soft-card p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg badge-primary flex items-center justify-center font-bold text-sm tabular shrink-0">3</div>
+          <div>
+            <h2 class="text-sm font-bold">ادخل غرفة الدرس</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">سبورة تفاعلية للكتابة والرسم ومحادثة فورية ومؤقت للجلسة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Sub-tabs (Tutors vs My Bookings vs Packages) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div class="flex items-center gap-2 overflow-x-auto nav-scroll">
+          <button type="button" data-subtab="tutors" class="student-subtab focus-ring px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]">
+            المعلمون المتاحون
+          </button>
+          <button type="button" data-subtab="bookings" class="student-subtab focus-ring inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+            <span>حصصي وجدولي</span>
+            <span id="studentBookingsBadge" class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs tabular">0</span>
+          </button>
+          <button type="button" data-subtab="packages" class="student-subtab focus-ring px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+            الباقات والأسعار
+          </button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">بيانات تجريبية محفوظة محلياً</span>
+      </div>
+
+      <!-- Sub-panel: Tutors Directory -->
+      <div id="subpanel-tutors" class="space-y-4">
+        <!-- Filters -->
+        <div class="soft-card p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-4 relative">
+            <input
+              id="tutorSearchInput"
+              type="search"
+              placeholder="ابحث باسم المعلم أو المادة..."
+              class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3.5 py-2 text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)]"
+            />
+          </div>
+          <div class="lg:col-span-3">
+            <select id="subjectFilter" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)]">
+              <option value="all">كل المواد الدراسية</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3">
+            <select id="stageFilter" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)]">
+              <option value="all">كل المراحل الدراسية</option>
+              <option value="ابتدائي">ابتدائي</option>
+              <option value="إعدادي">إعدادي</option>
+              <option value="ثانوي">ثانوي</option>
+              <option value="جامعي">جامعي</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <select id="sortFilter" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)]">
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="price-asc">الأقل سعراً</option>
+              <option value="price-desc">الأعلى سعراً</option>
+              <option value="exp">الأكثر خبرة</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tutors Grid -->
+        <div id="tutorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Sub-panel: My Bookings -->
+      <div id="subpanel-bookings" class="hidden space-y-4">
+        <div id="studentBookingsList" class="space-y-3"></div>
+      </div>
+
+      <!-- Sub-panel: Packages -->
+      <div id="subpanel-packages" class="hidden space-y-4">
+        <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LIVE CLASSROOM ==================== -->
+    <section id="view-classroom" class="hidden space-y-4">
+      <div class="soft-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold truncate" id="classroomTitle">غرفة الدرس المباشر — نموذج تفاعلي</h1>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-success">جاهزة</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5" id="classroomSubtitle">جرّب الرسم على السبورة التفاعلية والمحادثة الفورية ومؤقت الجلسة</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] font-mono tabular text-sm font-bold" id="classTimer">00:00</div>
+          <button id="toggleTimerBtn" type="button" class="btn-primary focus-ring px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">بدء الحصة</button>
+          <button id="resetTimerBtn" type="button" class="btn-secondary focus-ring px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">إعادة</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Whiteboard Area -->
+        <div class="lg:col-span-8 soft-card p-3.5 sm:p-4 space-y-3 min-w-0">
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="toolPenBtn" type="button" class="btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">قلم</button>
+              <button id="toolEraserBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">ممحاة</button>
+
+              <div class="flex items-center gap-1.5 px-2 border-r border-[var(--card-border)] mr-1" aria-label="ألوان القلم">
+                <button type="button" data-color="#1d4ed8" class="color-swatch w-6 h-6 rounded-full border-2 border-[var(--foreground)] cursor-pointer" style="background:#1d4ed8" aria-label="أزرق"></button>
+                <button type="button" data-color="#111827" class="color-swatch w-6 h-6 rounded-full border border-[var(--border)] cursor-pointer" style="background:#111827" aria-label="أسود"></button>
+                <button type="button" data-color="#dc2626" class="color-swatch w-6 h-6 rounded-full border border-[var(--border)] cursor-pointer" style="background:#dc2626" aria-label="أحمر"></button>
+                <button type="button" data-color="#15803d" class="color-swatch w-6 h-6 rounded-full border border-[var(--border)] cursor-pointer" style="background:#15803d" aria-label="أخضر"></button>
+              </div>
+
+              <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] mr-1">
+                <span>الحجم</span>
+                <input id="brushSizeInput" type="range" min="2" max="14" value="4" class="w-16 accent-[var(--primary)]" />
+              </label>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="undoBoardBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">تراجع</button>
+              <button id="clearBoardBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--error)]">مسح</button>
+              <button id="downloadBoardBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">حفظ صورة</button>
+            </div>
+          </div>
+
+          <!-- Canvas Wrapper -->
+          <div class="rounded-xl border border-[var(--card-border)] overflow-hidden bg-white">
+            <canvas id="whiteboardCanvas" width="900" height="460" aria-label="سبورة الرسم التفاعلية"></canvas>
+          </div>
+
+          <!-- Simulated Media Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="toggleMicBtn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5" data-on="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--success)]" id="micDot"></span>
+                <span id="micLabel">الميكروفون مفعّل</span>
+              </button>
+              <button id="toggleCamBtn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5" data-on="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--success)]" id="camDot"></span>
+                <span id="camLabel">الكاميرا مفعّلة</span>
+              </button>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">في النسخة الفعلية تُربط بـ LiveKit أو Daily أو Agora</span>
+          </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <aside class="lg:col-span-4 soft-card p-3.5 sm:p-4 flex flex-col min-w-0">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">محادثة الدرس</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">محاكاة فورية</span>
+          </div>
+
+          <div id="chatMessages" class="slim-scroll space-y-2.5 overflow-y-auto h-[320px] sm:h-[360px] pr-1 mb-3"></div>
+
+          <form id="chatForm" class="flex items-center gap-2">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="اكتب سؤالاً أو ملاحظة..."
+              class="focus-ring flex-1 min-w-0 rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)]"
+              required
+            />
+            <button type="submit" class="btn-primary focus-ring px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0">إرسال</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TUTOR PORTAL ==================== -->
+    <section id="view-tutor" class="hidden space-y-5">
+      <div class="soft-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-bold">لوحة المعلم</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">إدارة حصصك المحجوزة، أوقات التوفر، وسعر الساعة</p>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-[var(--muted-foreground)]">
+          <span>عرض حساب:</span>
+          <select id="activeTutorSelect" class="focus-ring rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-1.5 text-xs sm:text-sm text-[var(--foreground)]"></select>
+        </label>
+      </div>
+
+      <!-- Tutor Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="tutorStatsGrid"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Tutor Bookings -->
+        <div class="lg:col-span-7 soft-card p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">الحصص المسندة لك</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">أكّد الحصة أو ادخل الغرفة</span>
+          </div>
+          <div id="tutorBookingsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Availability & Pricing -->
+        <div class="lg:col-span-5 soft-card p-4 space-y-4 min-w-0">
+          <div class="pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">إدارة أوقات التوفر والتسعير</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">التعديلات تظهر فوراً في صفحة حجز الطالب</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="space-y-1 text-xs font-semibold">
+              <span>سعر الحصة (ج.م)</span>
+              <input id="tutorPriceEgpInput" type="number" min="30" max="3000" step="10" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm tabular text-[var(--foreground)]" />
+            </label>
+            <label class="space-y-1 text-xs font-semibold">
+              <span>سعر الحصة (ر.س)</span>
+              <input id="tutorPriceSarInput" type="number" min="10" max="1000" step="5" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm tabular text-[var(--foreground)]" />
+            </label>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold">أوقاتك المتاحة يومياً</div>
+            <div id="tutorSlotsEditor" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <button id="saveTutorSettingsBtn" type="button" class="btn-primary focus-ring w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+            حفظ التغييرات
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="soft-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-bold">لوحة الإدارة (Admin)</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">مراجعة طلبات المعلمين الجدد، متابعة الحجوزات، ونسبة عمولة المنصة (15%)</p>
+        </div>
+        <button id="resetDemoBtn" type="button" class="btn-secondary focus-ring px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--error)] cursor-pointer">
+          إعادة ضبط البيانات التجريبية
+        </button>
+      </div>
+
+      <!-- Admin KPIs -->
+      <div id="adminStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Pending Tutor Applications -->
+        <div class="lg:col-span-5 soft-card p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">طلبات انضمام المعلمين</h2>
+            <span id="pendingCountLabel" class="px-2 py-0.5 rounded-full text-xs font-semibold tabular badge-warning">0</span>
+          </div>
+          <div id="pendingTutorsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- All Bookings Table -->
+        <div class="lg:col-span-7 soft-card p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">سجل جميع الحجوزات</h2>
+            <span id="allBookingsCountLabel" class="text-xs text-[var(--muted-foreground)] tabular">0 حجز</span>
+          </div>
+          <div class="overflow-x-auto slim-scroll">
+            <table class="w-full text-right text-xs min-w-[520px]">
+              <thead>
+                <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2 font-semibold">الطالب</th>
+                  <th class="py-2 px-2 font-semibold">المعلم / المادة</th>
+                  <th class="py-2 px-2 font-semibold">الموعد</th>
+                  <th class="py-2 px-2 font-semibold">القيمة</th>
+                  <th class="py-2 px-2 font-semibold">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-3 sm:px-6 pb-8 pt-2">
+    <div class="border-t border-[var(--card-border)] pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>منصة «أستاذك» — نموذج أولي تفاعلي (MVP) يعمل مباشرة في المتصفح</span>
+      <span>الخطوة التالية للإطلاق: Backend + قاعدة بيانات + Paymob/Moyasar + LiveKit</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: BOOK SESSION ==================== -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="soft-card w-full max-w-lg max-h-[90vh] overflow-y-auto slim-scroll p-5 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="bookingModalTitle" class="text-base font-bold">حجز حصة جديدة</h2>
+          <p id="bookingTutorMeta" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button id="closeBookingModalBtn" type="button" class="btn-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm cursor-pointer" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="bookingForm" class="space-y-4">
+        <input type="hidden" id="bookingTutorId" />
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">نوع الحجز</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="bookingTypeGrid">
+            <label class="subtle-surface rounded-xl p-2.5 cursor-pointer flex flex-col gap-0.5 has-[:checked]:border-[var(--primary)] has-[:checked]:bg-[var(--card)]">
+              <div class="flex items-center gap-1.5">
+                <input type="radio" name="bookingType" value="trial" checked class="accent-[var(--primary)]" />
+                <span class="text-xs font-bold">حصة تجريبية</span>
+              </div>
+              <span class="text-xs text-[var(--success)] font-semibold">مجانية (30 د)</span>
+            </label>
+            <label class="subtle-surface rounded-xl p-2.5 cursor-pointer flex flex-col gap-0.5 has-[:checked]:border-[var(--primary)] has-[:checked]:bg-[var(--card)]">
+              <div class="flex items-center gap-1.5">
+                <input type="radio" name="bookingType" value="single" class="accent-[var(--primary)]" />
+                <span class="text-xs font-bold">حصة فردية</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]" id="modalSinglePriceLabel">ساعة كاملة</span>
+            </label>
+            <label class="subtle-surface rounded-xl p-2.5 cursor-pointer flex flex-col gap-0.5 has-[:checked]:border-[var(--primary)] has-[:checked]:bg-[var(--card)]">
+              <div class="flex items-center gap-1.5">
+                <input type="radio" name="bookingType" value="pack4" class="accent-[var(--primary)]" />
+                <span class="text-xs font-bold">باقة 4 حصص</span>
+              </div>
+              <span class="text-xs text-[var(--primary)] font-semibold">خصم 10%</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs font-semibold">
+            <span>اسم الطالب</span>
+            <input id="bookingStudentName" type="text" required placeholder="مثال: أحمد علي" value="أحمد علي" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs font-semibold">
+            <span>اليوم</span>
+            <select id="bookingDay" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]">
+              <option value="غداً">غداً</option>
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">الوقت المتاح</div>
+          <div id="bookingTimeSlots" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <label class="block space-y-1 text-xs font-semibold">
+          <span>ملاحظة أو الدرس المطلوب (اختياري)</span>
+          <textarea id="bookingNote" rows="2" placeholder="مثال: مراجعة التفاضل قبل اختبار الشهر..." class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] resize-none"></textarea>
+        </label>
+
+        <div class="subtle-surface rounded-xl p-3 flex items-center justify-between">
+          <span class="text-xs text-[var(--muted-foreground)] font-semibold">الإجمالي المستحق</span>
+          <span id="bookingTotalPrice" class="text-lg font-bold tabular text-[var(--primary)]">مجاناً</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancelBookingModalBtn" type="button" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">إلغاء</button>
+          <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">تأكيد الحجز</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: JOIN AS TUTOR ==================== -->
+  <div id="joinTutorModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="joinTutorTitle">
+    <div class="soft-card w-full max-w-lg max-h-[90vh] overflow-y-auto slim-scroll p-5 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="joinTutorTitle" class="text-base font-bold">انضم كمعلم في «أستاذك»</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">يُرسل طلبك مباشرة إلى لوحة الإدارة للمراجعة والاعتماد</p>
+        </div>
+        <button id="closeJoinModalBtn" type="button" class="btn-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm cursor-pointer" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="joinTutorForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs font-semibold">
+            <span>الاسم الكامل</span>
+            <input id="joinName" type="text" required placeholder="مثال: أ. حسام فؤاد" class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs font-semibold">
+            <span>المادة التخصصية</span>
+            <input id="joinSubject" type="text" required placeholder="مثال: الرياضيات، الكيمياء..." class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="space-y-1 text-xs font-semibold">
+            <span>سنوات الخبرة</span>
+            <input id="joinExp" type="number" min="1" max="40" value="4" required class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm tabular text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs font-semibold">
+            <span>السعر / ساعة (ج.م)</span>
+            <input id="joinPriceEgp" type="number" min="40" max="2000" value="180" required class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm tabular text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs font-semibold">
+            <span>السعر / ساعة (ر.س)</span>
+            <input id="joinPriceSar" type="number" min="15" max="800" value="55" required class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-sm tabular text-[var(--foreground)]" />
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">المراحل التي تدرّسها</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs subtle-surface px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" name="joinStages" value="ابتدائي" class="accent-[var(--primary)]" /> ابتدائي</label>
+            <label class="inline-flex items-center gap-1.5 text-xs subtle-surface px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" name="joinStages" value="إعدادي" checked class="accent-[var(--primary)]" /> إعدادي</label>
+            <label class="inline-flex items-center gap-1.5 text-xs subtle-surface px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" name="joinStages" value="ثانوي" checked class="accent-[var(--primary)]" /> ثانوي</label>
+            <label class="inline-flex items-center gap-1.5 text-xs subtle-surface px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" name="joinStages" value="جامعي" class="accent-[var(--primary)]" /> جامعي</label>
+          </div>
+        </div>
+
+        <label class="block space-y-1 text-xs font-semibold">
+          <span>نبذة مختصرة عن أسلوبك في الشرح</span>
+          <textarea id="joinBio" rows="3" required placeholder="مثال: خبرة في شرح المنهج بأسلوب مبسط مع تدريبات أسبوعية..." class="focus-ring w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] resize-none"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancelJoinModalBtn" type="button" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">إلغاء</button>
+          <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">إرسال الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    class="toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs sm:text-sm font-semibold shadow-lg whitespace-nowrap"
+  ></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'ostazk_mvp_state_v1';
+      const ALL_SLOTS = ['04:00 م', '05:00 م', '06:00 م', '07:00 م', '08:00 م', '09:00 م', '10:00 م'];
+      const COMMISSION_RATE = 0.15;
+
+      const DEFAULT_STATE = {
+        currency: 'EGP',
+        activeView: 'student',
+        activeStudentSubtab: 'tutors',
+        activeTutorId: 't1',
+        tutors: [
+          {
+            id: 't1',
+            name: 'أ. محمد الشريف',
+            subject: 'رياضيات',
+            stages: ['إعدادي', 'ثانوي', 'جامعي'],
+            exp: 9,
+            rating: 4.9,
+            reviews: 184,
+            priceEgp: 220,
+            priceSar: 65,
+            bio: 'متخصص في الجبر والهندسة والتفاضل والتكامل مع حل امتحانات السنوات السابقة خطوة بخطوة.',
+            slots: ['04:00 م', '06:00 م', '08:00 م', '09:00 م'],
+            initials: 'مش',
+            tone: 'var(--chart-1)'
+          },
+          {
+            id: 't2',
+            name: 'أ. سارة عبد الرحمن',
+            subject: 'لغة إنجليزية',
+            stages: ['ابتدائي', 'إعدادي', 'ثانوي'],
+            exp: 7,
+            rating: 4.9,
+            reviews: 142,
+            priceEgp: 190,
+            priceSar: 55,
+            bio: 'تأسيس المحادثة والقواعد (Grammar) وتدريب عملي على الفهم والكتابة بأسلوب تفاعلي شيّق.',
+            slots: ['05:00 م', '07:00 م', '08:00 م'],
+            initials: 'سع',
+            tone: 'var(--chart-2)'
+          },
+          {
+            id: 't3',
+            name: 'د. كريم مصطفى',
+            subject: 'فيزياء',
+            stages: ['ثانوي', 'جامعي'],
+            exp: 11,
+            rating: 4.8,
+            reviews: 119,
+            priceEgp: 260,
+            priceSar: 75,
+            bio: 'تبسيط الميكانيكا والكهرباء والفيزياء الحديثة عبر أمثلة واقعية وتدريبات متدرجة الصعوبة.',
+            slots: ['06:00 م', '07:00 م', '09:00 م', '10:00 م'],
+            initials: 'كم',
+            tone: 'var(--chart-3)'
+          },
+          {
+            id: 't4',
+            name: 'أ. ندى حسن',
+            subject: 'لغة عربية',
+            stages: ['ابتدائي', 'إعدادي', 'ثانوي'],
+            exp: 8,
+            rating: 5.0,
+            reviews: 96,
+            priceEgp: 160,
+            priceSar: 45,
+            bio: 'إتقان النحو والبلاغة والتعبير الإبداعي والقراءة المتحررة لطلاب المدارس والثانوية العامة.',
+            slots: ['04:00 م', '05:00 م', '07:00 م'],
+            initials: 'نح',
+            tone: 'var(--chart-4)'
+          },
+          {
+            id: 't5',
+            name: 'أ. عمر الزهراني',
+            subject: 'كيمياء',
+            stages: ['ثانوي'],
+            exp: 6,
+            rating: 4.8,
+            reviews: 83,
+            priceEgp: 210,
+            priceSar: 60,
+            bio: 'شرح الكيمياء العضوية وغير العضوية والمعادلات الحسابية بخرائط ذهنية وتدريبات تفاعلية.',
+            slots: ['05:00 م', '06:00 م', '09:00 م'],
+            initials: 'عز',
+            tone: 'var(--chart-5)'
+          },
+          {
+            id: 't6',
+            name: 'م. يوسف علاء',
+            subject: 'برمجة وحاسب',
+            stages: ['إعدادي', 'ثانوي', 'جامعي'],
+            exp: 5,
+            rating: 4.9,
+            reviews: 64,
+            priceEgp: 240,
+            priceSar: 70,
+            bio: 'تعليم Python وتطوير الويب وأساسيات الخوارزميات وهياكل البيانات بالتطبيق العملي.',
+            slots: ['06:00 م', '08:00 م', '10:00 م'],
+            initials: 'يع',
+            tone: 'var(--chart-6)'
+          }
+        ],
+        pendingTutors: [
+          {
+            id: 'p1',
+            name: 'أ. ليلى محمود',
+            subject: 'أحياء',
+            stages: ['ثانوي'],
+            exp: 6,
+            priceEgp: 180,
+            priceSar: 50,
+            bio: 'خبرة في شرح الأحياء بالرسوم التوضيحية وأسئلة الفهم والتطبيق للثانوية العامة.',
+            slots: ['05:00 م', '07:00 م', '09:00 م'],
+            initials: 'لم',
+            tone: 'var(--chart-2)'
+          },
+          {
+            id: 'p2',
+            name: 'أ. طارق سعيد',
+            subject: 'دراسات اجتماعية',
+            stages: ['إعدادي', 'ثانوي'],
+            exp: 8,
+            priceEgp: 150,
+            priceSar: 45,
+            bio: 'تبسيط التاريخ والجغرافيا باستخدام الخرائط والقصص والملخصات المركّزة.',
+            slots: ['04:00 م', '06:00 م', '08:00 م'],
+            initials: 'طس',
+            tone: 'var(--chart-4)'
+          }
+        ],
+        bookings: [
+          {
+            id: 'b101',
+            tutorId: 't1',
+            tutorName: 'أ. محمد الشريف',
+            subject: 'رياضيات',
+            studentName: 'أحمد علي',
+            day: 'غداً',
+            time: '06:00 م',
+            type: 'single',
+            priceEgp: 220,
+            priceSar: 65,
+            note: 'مراجعة نهايات الدوال والاشتقاق',
+            status: 'confirmed'
+          },
+          {
+            id: 'b102',
+            tutorId: 't2',
+            tutorName: 'أ. سارة عبد الرحمن',
+            subject: 'لغة إنجليزية',
+            studentName: 'مريم خالد',
+            day: 'السبت',
+            time: '07:00 م',
+            type: 'trial',
+            priceEgp: 0,
+            priceSar: 0,
+            note: 'حصة تحديد مستوى للمحادثة والقواعد',
+            status: 'pending'
+          },
+          {
+            id: 'b103',
+            tutorId: 't3',
+            tutorName: 'د. كريم مصطفى',
+            subject: 'فيزياء',
+            studentName: 'أحمد علي',
+            day: 'الأربعاء',
+            time: '09:00 م',
+            type: 'pack4',
+            priceEgp: 936,
+            priceSar: 270,
+            note: 'قوانين كيرشوف والدوائر الكهربائية',
+            status: 'completed'
+          }
+        ],
+        chatMessages: [
+          { sender: 'tutor', name: 'المعلم', text: 'أهلاً بك في غرفة الدرس! تقدر تستخدم السبورة للكتابة أو تسألني أي سؤال هنا.', time: '06:00 م' },
+          { sender: 'student', name: 'الطالب', text: 'أهلاً يا أستاذ، محتاجين نبدأ بحل مسألة النهايات.', time: '06:01 م' }
+        ]
+      };
+
+      const PACKAGES = [
+        { id: 'trial', title: 'حصة تجريبية', lessons: 1, duration: '30 دقيقة', discount: 100, note: 'لتجربة المنصة والتعرّف على أسلوب المعلم مجاناً' },
+        { id: 'pack4', title: 'باقة الانطلاق', lessons: 4, duration: 'ساعة / حصة', discount: 10, note: 'مناسبة للمتابعة الأسبوعية والمراجعات السريعة' },
+        { id: 'pack8', title: 'باقة التفوق', lessons: 8, duration: 'ساعة / حصة', discount: 15, note: 'الأكثر اختياراً لرفع المستوى الدراسي خلال الشهر' },
+        { id: 'pack16', title: 'باقة الفصل الدراسي', lessons: 16, duration: 'ساعة / حصة', discount: 22, note: 'أفضل قيمة مالية لخطة دراسية متكاملة طوال الترم' }
+      ];
+
+      let state = loadState();
+      let selectedBookingTime = '';
+      let toastTimer = null;
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.tutors) || !Array.isArray(parsed.bookings)) {
+            return clone(DEFAULT_STATE);
+          }
+          return parsed;
+        } catch (_) {
+          return clone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          // ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPrice(item) {
+        return state.currency === 'SAR' ? item.priceSar : item.priceEgp;
+      }
+
+      function formatMoney(amountEgp, amountSar) {
+        const val = state.currency === 'SAR' ? amountSar : amountEgp;
+        if (!val || val === 0) return 'مجانية';
+        const suffix = state.currency === 'SAR' ? 'ر.س' : 'ج.م';
+        return `${Math.round(val).toLocaleString('en-US')} ${suffix}`;
+      }
+
+      function formatRawMoney(amount) {
+        const suffix = state.currency === 'SAR' ? 'ر.س' : 'ج.م';
+        return `${Math.round(amount).toLocaleString('en-US')} ${suffix}`;
+      }
+
+      function bookingTypeLabel(type) {
+        if (type === 'trial') return 'حصة تجريبية';
+        if (type === 'pack4') return 'باقة 4 حصص';
+        return 'حصة فردية';
+      }
+
+      function statusMeta(status) {
+        if (status === 'confirmed') return { label: 'مؤكدة', cls: 'badge-primary' };
+        if (status === 'completed') return { label: 'مكتملة', cls: 'badge-success' };
+        if (status === 'cancelled') return { label: 'ملغاة', cls: 'badge-error' };
+        return { label: 'بانتظار التأكيد', cls: 'badge-warning' };
+      }
+
+      function makeInitials(name) {
+        const cleaned = name.replace(/^(أ\.|د\.|م\.|أستاذ|دكتور)\s*/g, '').trim();
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return parts[0][0] + parts[1][0];
+        return cleaned.slice(0, 2) || 'مع';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-open');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-open'), 2100);
+      }
+
+      // ===== Navigation =====
+      function setView(viewName) {
+        state.activeView = viewName;
+        saveState();
+
+        ['student', 'classroom', 'tutor', 'admin'].forEach((v) => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.dataset.view === viewName;
+          btn.classList.toggle('bg-[var(--card)]', active);
+          btn.classList.toggle('text-[var(--foreground)]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+        });
+
+        if (viewName === 'classroom') {
+          requestAnimationFrame(resizeWhiteboardPreserving);
+        }
+        renderAll();
+      }
+
+      function setStudentSubtab(subtab) {
+        state.activeStudentSubtab = subtab;
+        saveState();
+
+        ['tutors', 'bookings', 'packages'].forEach((t) => {
+          document.getElementById(`subpanel-${t}`).classList.toggle('hidden', t !== subtab);
+        });
+
+        document.querySelectorAll('.student-subtab').forEach((btn) => {
+          const active = btn.dataset.subtab === subtab;
+          btn.className = active
+            ? 'student-subtab focus-ring inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'student-subtab focus-ring inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--secondary)]';
+        });
+      }
+
+      function setCurrency(curr) {
+        state.currency = curr;
+        saveState();
+        document.querySelectorAll('.currency-btn').forEach((btn) => {
+          const active = btn.dataset.currency === curr;
+          btn.classList.toggle('bg-[var(--card)]', active);
+          btn.classList.toggle('text-[var(--foreground)]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+        });
+        renderAll();
+        updateBookingPricePreview();
+      }
+
+      // ===== Renderers =====
+      function populateSubjectFilter() {
+        const select = document.getElementById('subjectFilter');
+        const prev = select.value || 'all';
+        const subjects = Array.from(new Set(state.tutors.map((t) => t.subject)));
+        select.innerHTML = `<option value="all">كل المواد الدراسية</option>` +
+          subjects.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        select.value = subjects.includes(prev) ? prev : 'all';
+      }
+
+      function renderTutors() {
+        const grid = document.getElementById('tutorsGrid');
+        const query = document.getElementById('tutorSearchInput').value.trim().toLowerCase();
+        const subject = document.getElementById('subjectFilter').value;
+        const stage = document.getElementById('stageFilter').value;
+        const sort = document.getElementById('sortFilter').value;
+
+        let list = state.tutors.filter((t) => {
+          const matchQuery = !query ||
+            t.name.toLowerCase().includes(query) ||
+            t.subject.toLowerCase().includes(query) ||
+            t.bio.toLowerCase().includes(query);
+          const matchSubject = subject === 'all' || t.subject === subject;
+          const matchStage = stage === 'all' || t.stages.includes(stage);
+          return matchQuery && matchSubject && matchStage;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'price-asc') return getPrice(a) - getPrice(b);
+          if (sort === 'price-desc') return getPrice(b) - getPrice(a);
+          if (sort === 'exp') return b.exp - a.exp;
+          return b.rating - a.rating || b.reviews - a.reviews;
+        });
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full soft-card p-8 text-center">
+              <p class="text-sm font-bold">لا يوجد معلمون مطابقون لخيارات البحث الحالية</p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">جرّب تغيير المادة أو المرحلة الدراسية أو مسح نص البحث.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map((t) => `
+          <article class="soft-card p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-base shrink-0" style="background-color:${escapeHtml(t.tone || 'var(--primary)')}">
+                  ${escapeHtml(t.initials || makeInitials(t.name))}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold truncate">${escapeHtml(t.name)}</h3>
+                  <div class="text-xs text-[var(--primary)] font-semibold">${escapeHtml(t.subject)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">خبرة ${t.exp} سنوات • ${t.rating.toFixed(1)} ★ (${t.reviews})</div>
+                </div>
+              </div>
+              <div class="text-left shrink-0">
+                <div class="text-sm font-bold tabular">${formatMoney(t.priceEgp, t.priceSar)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">للساعة</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${escapeHtml(t.bio)}</p>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${t.stages.map((st) => `<span class="px-2 py-0.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)]">${escapeHtml(st)}</span>`).join('')}
+            </div>
+
+            <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+              <span class="text-xs text-[var(--muted-foreground)] tabular">متاح: ${t.slots.length} مواعيد</span>
+              <button type="button" data-book-tutor="${escapeHtml(t.id)}" class="btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                احجز حصة
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-book-tutor]').forEach((btn) => {
+          btn.addEventListener('click', () => openBookingModal(btn.dataset.bookTutor));
+        });
+      }
+
+      function renderStudentBookings() {
+        const container = document.getElementById('studentBookingsList');
+        const activeCount = state.bookings.filter((b) => b.status !== 'cancelled').length;
+        document.getElementById('studentBookingsBadge').textContent = String(activeCount);
+
+        if (state.bookings.length === 0) {
+          container.innerHTML = `
+            <div class="soft-card p-8 text-center">
+              <p class="text-sm font-bold">لا توجد حصص محجوزة حتى الآن</p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">اختر معلماً واحجز حصتك التجريبية المجانية.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.bookings.map((b) => {
+          const st = statusMeta(b.status);
+          return `
+            <div class="soft-card p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold">${escapeHtml(b.tutorName)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-primary">${escapeHtml(b.subject)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular">
+                  ${escapeHtml(b.day)} • ${escapeHtml(b.time)} • ${bookingTypeLabel(b.type)} • الطالب: ${escapeHtml(b.studentName)}
+                </div>
+                ${b.note ? `<div class="text-xs text-[var(--foreground)]">${escapeHtml(b.note)}</div>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold tabular ml-2">${formatMoney(b.priceEgp, b.priceSar)}</span>
+                ${(b.status === 'confirmed' || b.status === 'pending') ? `
+                  <button type="button" data-enter-class="${escapeHtml(b.id)}" class="btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">دخول الدرس</button>
+                  <button type="button" data-cancel-booking="${escapeHtml(b.id)}" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--error)] cursor-pointer">إلغاء</button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-enter-class]').forEach((btn) => {
+          btn.addEventListener('click', () => enterClassroomForBooking(btn.dataset.enterClass));
+        });
+        container.querySelectorAll('[data-cancel-booking]').forEach((btn) => {
+          btn.addEventListener('click', () => updateBookingStatus(btn.dataset.cancelBooking, 'cancelled'));
+        });
+      }
+
+      function renderPackages() {
+        const grid = document.getElementById('packagesGrid');
+        const avgEgp = state.tutors.reduce((acc, t) => acc + t.priceEgp, 0) / Math.max(1, state.tutors.length);
+        const avgSar = state.tutors.reduce((acc, t) => acc + t.priceSar, 0) / Math.max(1, state.tutors.length);
+
+        grid.innerHTML = PACKAGES.map((p) => {
+          const factor = (100 - p.discount) / 100;
+          const totalEgp = p.lessons * avgEgp * factor;
+          const totalSar = p.lessons * avgSar * factor;
+          const perLessonEgp = avgEgp * factor;
+          const perLessonSar = avgSar * factor;
+
+          return `
+            <div class="soft-card p-4 flex flex-col gap-3 ${p.id === 'pack8' ? 'ring-2 ring-[var(--primary)]' : ''}">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">${p.title}</h3>
+                ${p.discount > 0 ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold tabular ${p.discount === 100 ? 'badge-success' : 'badge-primary'}">${p.discount === 100 ? 'مجانية' : `وفر ${p.discount}%`}</span>` : ''}
+              </div>
+              <div>
+                <div class="text-2xl font-bold tabular">${p.discount === 100 ? '0' : formatMoney(totalEgp, totalSar)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">
+                  ${p.lessons === 1 ? 'حصة واحدة' : `${p.lessons} حصص`} • ${p.duration}
+                  ${p.lessons > 1 ? ` (~ ${formatMoney(perLessonEgp, perLessonSar)} / حصة)` : ''}
+                </div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${p.note}</p>
+              <button type="button" data-pick-pack="${p.id}" class="${p.id === 'pack8' ? 'btn-primary' : 'btn-secondary'} w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                اختر معلماً للباقة
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-pick-pack]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setStudentSubtab('tutors');
+            showToast('اختر معلمك المفضل واضغط «احجز حصة»');
+          });
+        });
+      }
+
+      function renderTutorPortal() {
+        const select = document.getElementById('activeTutorSelect');
+        if (!state.tutors.some((t) => t.id === state.activeTutorId) && state.tutors.length > 0) {
+          state.activeTutorId = state.tutors[0].id;
+        }
+        select.innerHTML = state.tutors.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} — ${escapeHtml(t.subject)}</option>`).join('');
+        select.value = state.activeTutorId;
+
+        const tutor = state.tutors.find((t) => t.id === state.activeTutorId);
+        if (!tutor) return;
+
+        const tutorBookings = state.bookings.filter((b) => b.tutorId === tutor.id);
+        const upcomingCount = tutorBookings.filter((b) => b.status === 'confirmed' || b.status === 'pending').length;
+        const completed = tutorBookings.filter((b) => b.status === 'completed');
+        const grossEgp = completed.reduce((s, b) => s + b.priceEgp, 0);
+        const grossSar = completed.reduce((s, b) => s + b.priceSar, 0);
+        const netEgp = grossEgp * (1 - COMMISSION_RATE);
+        const netSar = grossSar * (1 - COMMISSION_RATE);
+
+        document.getElementById('tutorStatsGrid').innerHTML = `
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">حصص قادمة</div>
+            <div class="text-xl font-bold tabular mt-1">${upcomingCount}</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">حصص مكتملة</div>
+            <div class="text-xl font-bold tabular mt-1">${completed.length}</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">تقييمك الحالي</div>
+            <div class="text-xl font-bold tabular mt-1">${tutor.rating.toFixed(1)} ★</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">صافي الأرباح (بعد 15%)</div>
+            <div class="text-xl font-bold tabular mt-1 text-[var(--success)]">${netEgp === 0 && netSar === 0 ? formatRawMoney(0) : formatMoney(netEgp, netSar)}</div>
+          </div>
+        `;
+
+        const bookingsContainer = document.getElementById('tutorBookingsList');
+        if (tutorBookings.length === 0) {
+          bookingsContainer.innerHTML = `<div class="subtle-surface rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد حجوزات لهذا المعلم حالياً.</div>`;
+        } else {
+          bookingsContainer.innerHTML = tutorBookings.map((b) => {
+            const st = statusMeta(b.status);
+            return `
+              <div class="subtle-surface rounded-xl p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-bold">${escapeHtml(b.studentName)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span>
+                  </div>
+                  <span class="text-xs font-bold tabular">${formatMoney(b.priceEgp, b.priceSar)}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular">${escapeHtml(b.day)} • ${escapeHtml(b.time)} • ${bookingTypeLabel(b.type)}</div>
+                ${b.note ? `<div class="text-xs">${escapeHtml(b.note)}</div>` : ''}
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                  ${b.status === 'pending' ? `<button type="button" data-t-confirm="${escapeHtml(b.id)}" class="btn-primary px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">تأكيد الحصة</button>` : ''}
+                  ${(b.status === 'confirmed' || b.status === 'pending') ? `
+                    <button type="button" data-t-enter="${escapeHtml(b.id)}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">دخول الغرفة</button>
+                    <button type="button" data-t-complete="${escapeHtml(b.id)}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--success)] cursor-pointer">إكمال الحصة</button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          bookingsContainer.querySelectorAll('[data-t-confirm]').forEach((btn) => {
+            btn.addEventListener('click', () => updateBookingStatus(btn.dataset.tConfirm, 'confirmed'));
+          });
+          bookingsContainer.querySelectorAll('[data-t-complete]').forEach((btn) => {
+            btn.addEventListener('click', () => updateBookingStatus(btn.dataset.tComplete, 'completed'));
+          });
+          bookingsContainer.querySelectorAll('[data-t-enter]').forEach((btn) => {
+            btn.addEventListener('click', () => enterClassroomForBooking(btn.dataset.tEnter));
+          });
+        }
+
+        // Pricing & Slots editor
+        document.getElementById('tutorPriceEgpInput').value = tutor.priceEgp;
+        document.getElementById('tutorPriceSarInput').value = tutor.priceSar;
+
+        const slotsEditor = document.getElementById('tutorSlotsEditor');
+        slotsEditor.innerHTML = ALL_SLOTS.map((slot) => {
+          const isActive = tutor.slots.includes(slot);
+          return `<button type="button" data-edit-slot="${escapeHtml(slot)}" class="slot-btn ${isActive ? 'is-active' : ''} px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-semibold tabular cursor-pointer transition">${escapeHtml(slot)}</button>`;
+        }).join('');
+
+        slotsEditor.querySelectorAll('[data-edit-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btn.classList.toggle('is-active');
+          });
+        });
+      }
+
+      function renderAdminDashboard() {
+        const pendingBadge = document.getElementById('adminPendingBadge');
+        pendingBadge.textContent = String(state.pendingTutors.length);
+        document.getElementById('pendingCountLabel').textContent = String(state.pendingTutors.length);
+        document.getElementById('allBookingsCountLabel').textContent = `${state.bookings.length} حجز`;
+
+        const validBookings = state.bookings.filter((b) => b.status !== 'cancelled');
+        const gmvEgp = validBookings.reduce((s, b) => s + b.priceEgp, 0);
+        const gmvSar = validBookings.reduce((s, b) => s + b.priceSar, 0);
+        const revEgp = gmvEgp * COMMISSION_RATE;
+        const revSar = gmvSar * COMMISSION_RATE;
+
+        document.getElementById('adminStatsGrid').innerHTML = `
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">المعلمون المعتمدون</div>
+            <div class="text-xl font-bold tabular mt-1">${state.tutors.length}</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">طلبات بانتظار المراجعة</div>
+            <div class="text-xl font-bold tabular mt-1 text-[var(--warning)]">${state.pendingTutors.length}</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">إجمالي قيمة الحجوزات</div>
+            <div class="text-xl font-bold tabular mt-1">${gmvEgp === 0 && gmvSar === 0 ? formatRawMoney(0) : formatMoney(gmvEgp, gmvSar)}</div>
+          </div>
+          <div class="soft-card p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">إيراد عمولة المنصة (15%)</div>
+            <div class="text-xl font-bold tabular mt-1 text-[var(--success)]">${revEgp === 0 && revSar === 0 ? formatRawMoney(0) : formatMoney(revEgp, revSar)}</div>
+          </div>
+        `;
+
+        // Pending list
+        const pendingEl = document.getElementById('pendingTutorsList');
+        if (state.pendingTutors.length === 0) {
+          pendingEl.innerHTML = `<div class="subtle-surface rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد طلبات جديدة بانتظار المراجعة. جرّب «انضم كمعلم» لإضافة طلب جديد.</div>`;
+        } else {
+          pendingEl.innerHTML = state.pendingTutors.map((p) => `
+            <div class="subtle-surface rounded-xl p-3 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold">${escapeHtml(p.name)}</div>
+                  <div class="text-xs text-[var(--primary)] font-semibold">${escapeHtml(p.subject)} • خبرة ${p.exp} سنوات</div>
+                </div>
+                <span class="text-xs font-bold tabular shrink-0">${formatMoney(p.priceEgp, p.priceSar)}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(p.bio)}</p>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" data-approve-tutor="${escapeHtml(p.id)}" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">قبول ونشر</button>
+                <button type="button" data-reject-tutor="${escapeHtml(p.id)}" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--error)] cursor-pointer">رفض</button>
+              </div>
+            </div>
+          `).join('');
+
+          pendingEl.querySelectorAll('[data-approve-tutor]').forEach((btn) => {
+            btn.addEventListener('click', () => approveTutor(btn.dataset.approveTutor));
+          });
+          pendingEl.querySelectorAll('[data-reject-tutor]').forEach((btn) => {
+            btn.addEventListener('click', () => rejectTutor(btn.dataset.rejectTutor));
+          });
+        }
+
+        // All bookings table
+        const tbody = document.getElementById('adminBookingsTableBody');
+        tbody.innerHTML = state.bookings.map((b) => {
+          const st = statusMeta(b.status);
+          return `
+            <tr>
+              <td class="py-2.5 px-2 font-semibold">${escapeHtml(b.studentName)}</td>
+              <td class="py-2.5 px-2">
+                <div class="font-semibold">${escapeHtml(b.tutorName)}</div>
+                <div class="text-[var(--muted-foreground)]">${escapeHtml(b.subject)}</div>
+              </td>
+              <td class="py-2.5 px-2 tabular text-[var(--muted-foreground)]">${escapeHtml(b.day)} • ${escapeHtml(b.time)}</td>
+              <td class="py-2.5 px-2 tabular font-semibold">${formatMoney(b.priceEgp, b.priceSar)}</td>
+              <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${st.cls}">${st.label}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderHeroCounts() {
+        document.getElementById('heroTutorCount').textContent = String(state.tutors.length);
+        document.getElementById('heroBookingCount').textContent = String(state.bookings.length);
+      }
+
+      function renderChat() {
+        const el = document.getElementById('chatMessages');
+        el.innerHTML = state.chatMessages.map((m) => {
+          const isStudent = m.sender === 'student';
+          return `
+            <div class="flex flex-col ${isStudent ? 'items-start' : 'items-end'}">
+              <div class="max-w-[88%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isStudent ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'subtle-surface text-[var(--foreground)]'}">
+                <div class="font-bold opacity-85 mb-0.5">${escapeHtml(m.name)}</div>
+                <div>${escapeHtml(m.text)}</div>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] mt-0.5 px-1 tabular">${escapeHtml(m.time)}</span>
+            </div>
+          `;
+        }).join('');
+        el.scrollTop = el.scrollHeight;
+      }
+
+      function renderAll() {
+        renderHeroCounts();
+        populateSubjectFilter();
+        renderTutors();
+        renderStudentBookings();
+        renderPackages();
+        renderTutorPortal();
+        renderAdminDashboard();
+        renderChat();
+      }
+
+      // ===== Mutations =====
+      function updateBookingStatus(bookingId, newStatus) {
+        const b = state.bookings.find((item) => item.id === bookingId);
+        if (!b) return;
+        b.status = newStatus;
+        saveState();
+        renderAll();
+        const msgMap = {
+          confirmed: 'تم تأكيد الحصة بنجاح',
+          completed: 'تم تسجيل الحصة كمكتملة',
+          cancelled: 'تم إلغاء الحصة'
+        };
+        showToast(msgMap[newStatus] || 'تم تحديث الحالة');
+      }
+
+      function approveTutor(pendingId) {
+        const idx = state.pendingTutors.findIndex((p) => p.id === pendingId);
+        if (idx === -1) return;
+        const p = state.pendingTutors.splice(idx, 1)[0];
+        const approved = {
+          ...p,
+          id: 't_' + Date.now(),
+          rating: 5.0,
+          reviews: 1,
+          initials: p.initials || makeInitials(p.name),
+          tone: p.tone || 'var(--chart-1)'
+        };
+        state.tutors.unshift(approved);
+        saveState();
+        renderAll();
+        showToast(`تم اعتماد ${approved.name} وإضافته للمعلمين!`);
+      }
+
+      function rejectTutor(pendingId) {
+        const idx = state.pendingTutors.findIndex((p) => p.id === pendingId);
+        if (idx === -1) return;
+        const removed = state.pendingTutors.splice(idx, 1)[0];
+        saveState();
+        renderAll();
+        showToast(`تم رفض طلب ${removed.name}`);
+      }
+
+      function enterClassroomForBooking(bookingId) {
+        const b = state.bookings.find((item) => item.id === bookingId);
+        if (b) {
+          document.getElementById('classroomTitle').textContent = `غرفة الدرس: ${b.subject} مع ${b.tutorName}`;
+          document.getElementById('classroomSubtitle').textContent = `الطالب: ${b.studentName} • الموعد: ${b.day} ${b.time}`;
+        }
+        setView('classroom');
+      }
+
+      // ===== Booking Modal =====
+      function openBookingModal(tutorId) {
+        const tutor = state.tutors.find((t) => t.id === tutorId);
+        if (!tutor) return;
+        document.getElementById('bookingTutorId').value = tutor.id;
+        document.getElementById('bookingTutorMeta').textContent = `${tutor.name} • ${tutor.subject} • ${tutor.rating.toFixed(1)} ★`;
+        document.getElementById('modalSinglePriceLabel').textContent = formatMoney(tutor.priceEgp, tutor.priceSar);
+
+        const slotsWrap = document.getElementById('bookingTimeSlots');
+        selectedBookingTime = tutor.slots[0] || ALL_SLOTS[0];
+        slotsWrap.innerHTML = (tutor.slots.length ? tutor.slots : ALL_SLOTS.slice(0, 3)).map((slot, i) => `
+          <button type="button" data-book-slot="${escapeHtml(slot)}" class="slot-btn ${i === 0 ? 'is-active' : ''} px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-semibold tabular cursor-pointer transition">
+            ${escapeHtml(slot)}
+          </button>
+        `).join('');
+
+        slotsWrap.querySelectorAll('[data-book-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            slotsWrap.querySelectorAll('.slot-btn').forEach((s) => s.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            selectedBookingTime = btn.dataset.bookSlot;
+          });
+        });
+
+        updateBookingPricePreview();
+        document.getElementById('bookingModal').classList.remove('hidden');
+      }
+
+      function closeBookingModal() {
+        document.getElementById('bookingModal').classList.add('hidden');
+      }
+
+      function updateBookingPricePreview() {
+        const tutorId = document.getElementById('bookingTutorId').value;
+        const tutor = state.tutors.find((t) => t.id === tutorId);
+        if (!tutor) return;
+        const typeEl = document.querySelector('input[name="bookingType"]:checked');
+        const type = typeEl ? typeEl.value : 'trial';
+        document.getElementById('modalSinglePriceLabel').textContent = formatMoney(tutor.priceEgp, tutor.priceSar);
+
+        const totalEl = document.getElementById('bookingTotalPrice');
+        if (type === 'trial') {
+          totalEl.textContent = 'مجانية';
+        } else if (type === 'single') {
+          totalEl.textContent = formatMoney(tutor.priceEgp, tutor.priceSar);
+        } else {
+          totalEl.textContent = formatMoney(tutor.priceEgp * 4 * 0.9, tutor.priceSar * 4 * 0.9);
+        }
+      }
+
+      // ===== Join Tutor Modal =====
+      function openJoinModal() {
+        document.getElementById('joinTutorModal').classList.remove('hidden');
+      }
+      function closeJoinModal() {
+        document.getElementById('joinTutorModal').classList.add('hidden');
+      }
+
+      // ===== Whiteboard Canvas =====
+      const canvas = document.getElementById('whiteboardCanvas');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let boardTool = 'pen';
+      let boardColor = '#1d4ed8';
+      let boardSize = 4;
+      let strokes = [];
+      let currentStroke = null;
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function drawBoardBackground() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Subtle dot grid for writing alignment
+        ctx.fillStyle = '#e5e7eb';
+        for (let x = 28; x < canvas.width; x += 28) {
+          for (let y = 28; y < canvas.height; y += 28) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function redrawStrokes() {
+        drawBoardBackground();
+        for (const stroke of strokes) {
+          if (stroke.points.length < 2) continue;
+          ctx.beginPath();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = stroke.tool === 'eraser' ? '#ffffff' : stroke.color;
+          ctx.lineWidth = stroke.tool === 'eraser' ? stroke.size * 3.5 : stroke.size;
+          ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function resizeWhiteboardPreserving() {
+        redrawStrokes();
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        const pt = getCanvasPoint(e);
+        currentStroke = { tool: boardTool, color: boardColor, size: boardSize, points: [pt] };
+        strokes.push(currentStroke);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !currentStroke) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        const prev = currentStroke.points[currentStroke.points.length - 1];
+        currentStroke.points.push(pt);
+        ctx.beginPath();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = currentStroke.tool === 'eraser' ? '#ffffff' : currentStroke.color;
+        ctx.lineWidth = currentStroke.tool === 'eraser' ? currentStroke.size * 3.5 : currentStroke.size;
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        drawing = false;
+        currentStroke = null;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+      window.addEventListener('themechange', redrawStrokes);
+
+      document.getElementById('toolPenBtn').addEventListener('click', () => {
+        boardTool = 'pen';
+        canvas.classList.remove('is-eraser');
+        document.getElementById('toolPenBtn').className = 'btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+        document.getElementById('toolEraserBtn').className = 'btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+      });
+      document.getElementById('toolEraserBtn').addEventListener('click', () => {
+        boardTool = 'eraser';
+        canvas.classList.add('is-eraser');
+        document.getElementById('toolEraserBtn').className = 'btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+        document.getElementById('toolPenBtn').className = 'btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+      });
+      document.querySelectorAll('.color-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          boardColor = btn.dataset.color;
+          boardTool = 'pen';
+          canvas.classList.remove('is-eraser');
+          document.querySelectorAll('.color-swatch').forEach((s) => {
+            s.classList.remove('border-2', 'border-[var(--foreground)]');
+            s.classList.add('border', 'border-[var(--border)]');
+          });
+          btn.classList.add('border-2', 'border-[var(--foreground)]');
+          btn.classList.remove('border-[var(--border)]');
+          document.getElementById('toolPenBtn').className = 'btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+          document.getElementById('toolEraserBtn').className = 'btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer';
+        });
+      });
+      document.getElementById('brushSizeInput').addEventListener('input', (e) => {
+        boardSize = Number(e.target.value) || 4;
+      });
+      document.getElementById('undoBoardBtn').addEventListener('click', () => {
+        strokes.pop();
+        redrawStrokes();
+      });
+      document.getElementById('clearBoardBtn').addEventListener('click', () => {
+        strokes = [];
+        redrawStrokes();
+        showToast('تم مسح السبورة');
+      });
+      document.getElementById('downloadBoardBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'ostazk-whiteboard.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('تم حفظ صورة السبورة');
+      });
+
+      // ===== Class Timer & Media Toggles =====
+      let timerSeconds = 0;
+      let timerInterval = null;
+
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      document.getElementById('toggleTimerBtn').addEventListener('click', (e) => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = 'استئناف';
+        } else {
+          timerInterval = setInterval(() => {
+            timerSeconds++;
+            document.getElementById('classTimer').textContent = formatTimer(timerSeconds);
+          }, 1000);
+          e.target.textContent = 'إيقاف مؤقت';
+        }
+      });
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerSeconds = 0;
+        document.getElementById('classTimer').textContent = '00:00';
+        document.getElementById('toggleTimerBtn').textContent = 'بدء الحصة';
+      });
+
+      document.getElementById('toggleMicBtn').addEventListener('click', function () {
+        const on = this.dataset.on === 'true';
+        this.dataset.on = String(!on);
+        document.getElementById('micDot').className = `w-2 h-2 rounded-full ${!on ? 'bg-[var(--success)]' : 'bg-[var(--error)]'}`;
+        document.getElementById('micLabel').textContent = !on ? 'الميكروفون مفعّل' : 'الميكروفون مكتوم';
+      });
+      document.getElementById('toggleCamBtn').addEventListener('click', function () {
+        const on = this.dataset.on === 'true';
+        this.dataset.on = String(!on);
+        document.getElementById('camDot').className = `w-2 h-2 rounded-full ${!on ? 'bg-[var(--success)]' : 'bg-[var(--error)]'}`;
+        document.getElementById('camLabel').textContent = !on ? 'الكاميرا مفعّلة' : 'الكاميرا مغلقة';
+      });
+
+      // ===== Event Bindings =====
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setView(btn.dataset.view));
+      });
+      document.querySelectorAll('.student-subtab').forEach((btn) => {
+        btn.addEventListener('click', () => setStudentSubtab(btn.dataset.subtab));
+      });
+      document.querySelectorAll('.currency-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setCurrency(btn.dataset.currency));
+      });
+
+      document.getElementById('heroBrowseBtn').addEventListener('click', () => {
+        setStudentSubtab('tutors');
+        document.getElementById('tutorSearchInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      document.getElementById('heroClassroomBtn').addEventListener('click', () => setView('classroom'));
+
+      ['tutorSearchInput', 'subjectFilter', 'stageFilter', 'sortFilter'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === 'tutorSearchInput' ? 'input' : 'change', renderTutors);
+      });
+
+      // Booking modal listeners
+      document.getElementById('closeBookingModalBtn').addEventListener('click', closeBookingModal);
+      document.getElementById('cancelBookingModalBtn').addEventListener('click', closeBookingModal);
+      document.getElementById('bookingModal').addEventListener('click', (e) => {
+        if (e.target.id === 'bookingModal') closeBookingModal();
+      });
+      document.querySelectorAll('input[name="bookingType"]').forEach((r) => {
+        r.addEventListener('change', updateBookingPricePreview);
+      });
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tutorId = document.getElementById('bookingTutorId').value;
+        const tutor = state.tutors.find((t) => t.id === tutorId);
+        if (!tutor) return;
+        const type = document.querySelector('input[name="bookingType"]:checked').value;
+        const priceEgp = type === 'trial' ? 0 : type === 'single' ? tutor.priceEgp : Math.round(tutor.priceEgp * 4 * 0.9);
+        const priceSar = type === 'trial' ? 0 : type === 'single' ? tutor.priceSar : Math.round(tutor.priceSar * 4 * 0.9);
+
+        const newBooking = {
+          id: 'b_' + Date.now(),
+          tutorId: tutor.id,
+          tutorName: tutor.name,
+          subject: tutor.subject,
+          studentName: document.getElementById('bookingStudentName').value.trim() || 'طالب جديد',
+          day: document.getElementById('bookingDay').value,
+          time: selectedBookingTime || tutor.slots[0] || '06:00 م',
+          type,
+          priceEgp,
+          priceSar,
+          note: document.getElementById('bookingNote').value.trim(),
+          status: 'pending'
+        };
+
+        state.bookings.unshift(newBooking);
+        saveState();
+        closeBookingModal();
+        setStudentSubtab('bookings');
+        renderAll();
+        showToast('تم إرسال الحجز بنجاح! ظاهر الآن في لوحة المعلم والإدارة');
+      });
+
+      // Join Tutor modal listeners
+      document.getElementById('openJoinTutorBtn').addEventListener('click', openJoinModal);
+      document.getElementById('closeJoinModalBtn').addEventListener('click', closeJoinModal);
+      document.getElementById('cancelJoinModalBtn').addEventListener('click', closeJoinModal);
+      document.getElementById('joinTutorModal').addEventListener('click', (e) => {
+        if (e.target.id === 'joinTutorModal') closeJoinModal();
+      });
+
+      document.getElementById('joinTutorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const stages = Array.from(document.querySelectorAll('input[name="joinStages"]:checked')).map((i) => i.value);
+        if (stages.length === 0) {
+          showToast('اختر مرحلة دراسية واحدة على الأقل');
+          return;
+        }
+        const name = document.getElementById('joinName').value.trim();
+        const app = {
+          id: 'p_' + Date.now(),
+          name,
+          subject: document.getElementById('joinSubject').value.trim(),
+          stages,
+          exp: Math.max(1, Number(document.getElementById('joinExp').value) || 3),
+          priceEgp: Math.max(40, Number(document.getElementById('joinPriceEgp').value) || 180),
+          priceSar: Math.max(15, Number(document.getElementById('joinPriceSar').value) || 55),
+          bio: document.getElementById('joinBio').value.trim(),
+          slots: ['05:00 م', '07:00 م', '09:00 م'],
+          initials: makeInitials(name),
+          tone: 'var(--chart-3)'
+        };
+        state.pendingTutors.unshift(app);
+        saveState();
+        e.target.reset();
+        closeJoinModal();
+        renderAll();
+        showToast('تم إرسال طلبك! افتح «لوحة الإدارة» للموافقة عليه');
+      });
+
+      // Tutor portal listeners
+      document.getElementById('activeTutorSelect').addEventListener('change', (e) => {
+        state.activeTutorId = e.target.value;
+        saveState();
+        renderTutorPortal();
+      });
+
+      document.getElementById('saveTutorSettingsBtn').addEventListener('click', () => {
+        const tutor = state.tutors.find((t) => t.id === state.activeTutorId);
+        if (!tutor) return;
+        const newEgp = Math.max(30, Number(document.getElementById('tutorPriceEgpInput').value) || tutor.priceEgp);
+        const newSar = Math.max(10, Number(document.getElementById('tutorPriceSarInput').value) || tutor.priceSar);
+        const selectedSlots = Array.from(document.querySelectorAll('#tutorSlotsEditor .slot-btn.is-active')).map((b) => b.dataset.editSlot);
+        if (selectedSlots.length === 0) {
+          showToast('يجب تحديد موعد متاح واحد على الأقل');
+          return;
+        }
+        tutor.priceEgp = newEgp;
+        tutor.priceSar = newSar;
+        tutor.slots = selectedSlots;
+        saveState();
+        renderAll();
+        showToast('تم حفظ أوقات التوفر والأسعار بنجاح');
+      });
+
+      // Chat form
+      document.getElementById('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const now = new Date();
+        const timeStr = `${String(now.getHours() % 12 || 12).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${now.getHours() >= 12 ? 'م' : 'ص'}`;
+        state.chatMessages.push({ sender: 'student', name: 'الطالب', text, time: timeStr });
+        saveState();
+        input.value = '';
+        renderChat();
+      });
+
+      // Reset Demo Data
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state = clone(DEFAULT_STATE);
+        strokes = [];
+        saveState();
+        redrawStrokes();
+        setCurrency(state.currency);
+        setStudentSubtab(state.activeStudentSubtab);
+        setView(state.activeView);
+        showToast('تمت إعادة ضبط البيانات التجريبية');
+      });
+
+      // Standalone theme toggle
+      const THEME_KEY = 'ostazk_theme_v1';
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+          sun.classList.toggle('hidden', !isDark);
+          moon.classList.toggle('hidden', isDark);
+        }
+        window.dispatchEvent(new Event('themechange'));
+      }
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+          applyTheme(next);
+        });
+      }
+
+      // Initialize
+      drawBoardBackground();
+      setCurrency(state.currency);
+      setStudentSubtab(state.activeStudentSubtab);
+      setView(state.activeView);
+    })();
+  </script>
+</body>
+</html>
